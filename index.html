@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimaApp — Inicio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo">
+      <div class="logo-badge">🌤</div>
+      <div class="logo-wordmark">
+        <span class="logo-clima">Clima</span><span class="logo-app">App</span>
+      </div>
+    </a>
+
+    <!-- Nav links -->
+    <div class="nav-links">
+      <a href="index.html" class="nav-link current">Inicio</a>
+    </div>
+
+    <!-- Controles -->
+    <div class="nav-auth">
+      <button class="theme-toggle" id="themeToggle" title="Cambiar tema">☀️</button>
+      <button class="unit-toggle"  id="unitToggle"  title="Cambiar unidad">°F</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- HERO + BUSCADOR -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Clima,<br />
+          <span class="accent-text">a tu medida.</span>
+        </h1>
+        <p class="hero-sub">
+          Busca cualquier ciudad del mundo y accede al pronóstico en tiempo real.
+        </p>
+
+        <!-- Buscador -->
+        <div class="search-wrap">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Curicó, Santiago, Madrid…"
+              autocomplete="off"
+            />
+            <button class="clear-btn hidden" id="clearBtn" title="Limpiar">✕</button>
+            <button class="geo-btn" id="geoBtn" title="Usar mi ubicación">📍</button>
+          </div>
+
+          <!-- Autocomplete -->
+          <div class="suggestions hidden" id="suggestions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEATHER CARD (se muestra tras buscar) -->
+  <section class="weather-section" id="weatherSection" style="display:none;">
+    <div class="container">
+      <div class="weather-card" id="weatherCard">
+        <!-- Contenido renderizado por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CIUDADES PREDEFINIDAS -->
+  <section class="cities-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Ciudades destacadas</h2>
+      </div>
+      <div class="cities-grid" id="citiesGrid">
+        <!-- Renderizado por JS -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Scripts (orden importante: dependencias primero) -->
+<script src="js/ApiClient.js"></script>
+<script src="js/LugarClima.js"></script>
+<script src="js/WeatherApp.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

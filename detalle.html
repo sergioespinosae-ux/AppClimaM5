@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimaApp — Detalle</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-badge">🌤</div>
+      <div class="logo-wordmark">
+        <span class="logo-clima">Clima</span><span class="logo-app">App</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Inicio</a>
+    </div>
+
+    <div class="nav-auth">
+      <button class="theme-toggle" id="themeToggle" title="Cambiar tema">☀️</button>
+      <button class="unit-toggle"  id="unitToggle"  title="Cambiar unidad">°F</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<main class="main-content">
+  <div class="container">
+
+    <!-- Volver -->
+    <div style="padding-top: 32px;">
+      <a href="index.html" class="back-link">← Volver al inicio</a>
+    </div>
+
+    <!-- Título dinámico de la ciudad -->
+    <div style="margin-bottom: 24px;">
+      <h1 id="pageTitle" style="
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--text-primary);
+      ">Cargando...</h1>
+      <p id="pageSubtitle" style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px;"></p>
+    </div>
+
+    <!-- WEATHER CARD principal -->
+    <div class="weather-section" style="padding: 0 0 32px;">
+      <div class="weather-card loading" id="weatherCard">
+        <!-- Skeleton inicial -->
+        <div class="wc-skeleton">
+          <div class="sk-header">
+            <div class="sk-block sk-city"></div>
+            <div class="sk-block sk-icon-circle"></div>
+          </div>
+          <div class="sk-block sk-temp"></div>
+          <div class="sk-details">
+            <div class="sk-block sk-detail"></div>
+            <div class="sk-block sk-detail"></div>
+            <div class="sk-block sk-detail"></div>
+            <div class="sk-block sk-detail"></div>
+          </div>
+          <div class="sk-forecast">
+            <div class="sk-block sk-fday"></div>
+            <div class="sk-block sk-fday"></div>
+            <div class="sk-block sk-fday"></div>
+            <div class="sk-block sk-fday"></div>
+            <div class="sk-block sk-fday"></div>
+            <div class="sk-block sk-fday"></div>
+            <div class="sk-block sk-fday"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS + ALERTAS -->
+    <section class="detail-section" style="padding-top: 0;">
+      <div class="detail-grid" id="detailGrid">
+
+        <!-- Estadísticas de la semana -->
+        <div class="stats-card" id="statsCard">
+          <h3>📊 Estadísticas de la semana</h3>
+
+          <!-- Skeleton estadísticas -->
+          <div id="statsContent">
+            <div class="stats-grid">
+              <div class="sk-block sk-detail" style="height:80px;"></div>
+              <div class="sk-block sk-detail" style="height:80px;"></div>
+              <div class="sk-block sk-detail" style="height:80px;"></div>
+            </div>
+            <div class="sk-block" style="height:40px; margin-top:12px; border-radius:var(--radius-md);"></div>
+          </div>
+        </div>
+
+        <!-- Alertas de clima -->
+        <div class="alerts-card" id="alertsCard">
+          <h3>⚠️ Alertas de clima</h3>
+          <div id="alertsContent">
+            <div class="sk-block sk-detail" style="height:52px; margin-bottom:10px;"></div>
+            <div class="sk-block sk-detail" style="height:52px;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="js/ApiClient.js"></script>
+<script src="js/LugarClima.js"></script>
+<script src="js/WeatherApp.js"></script>
+<script src="js/detalle.js"></script>
+</body>
+</html>

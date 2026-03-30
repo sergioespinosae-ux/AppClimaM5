@@ -116,5 +116,5 @@ Las estadísticas se calculan en `WeatherApp.calcularEstadisticas(pronostico)` a
 
 ## 🔗 Repositorio
 
-> _Enlace al repositorio público de GitHub del proyecto_
+> _[Enlace al repositorio público de GitHub del proyecto](https://github.com/sergioespinosae-ux/AppClimaM5.git)_
 
